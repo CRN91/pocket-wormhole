@@ -838,7 +838,10 @@ object VanillaSaveWriter {
 
         // (the flagship is on its boss, not on the beacon it's at)
         val flagship = game.enemy?.takeIf { it.boss != null && it.health > 0 && beacon === game.currentBeacon }
-        val ship = beacon.ship ?: flagship
+        // The ship at the player's beacon goes in the encounter, not here:
+        // vanilla marks a beacon only for a ship left behind there
+        val encounterShip = game.enemy?.takeIf { it.boss == null && it.health > 0 && beacon === game.currentBeacon }
+        val ship = beacon.ship?.takeIf { it !== encounterShip } ?: flagship
         w.bool(ship != null)
         if (ship != null) {
             w.string(beacon.vanillaShipEvent ?: if (flagship != null) "LONG_FLEET" else vanillaEventName(beacon.event))
