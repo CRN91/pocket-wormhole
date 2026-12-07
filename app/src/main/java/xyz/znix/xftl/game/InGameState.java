@@ -3525,7 +3525,17 @@ public class InGameState extends MainGame.GameState {
         Point dangerZone = sector.getDangerZoneCentre();
         dangerZone.setX(dangerZone.getX() + sector.getFleetAdvanceFor(currentBeacon));
 
-        sector.markLastStandTargets(Random.Default);
+        // Vanilla adds a second target once the flagship is two beacons
+        // along its path, or is going back along it.
+        boolean twoTargets = false;
+        for (BossManager boss : sector.getBosses()) {
+            if (boss instanceof FlagshipBoss) {
+                FlagshipBoss flagship = (FlagshipBoss) boss;
+                if (flagship.getVanillaHop() >= 2 || flagship.getRunningAway())
+                    twoTargets = true;
+            }
+        }
+        sector.markLastStandTargets(Random.Default, twoTargets);
     }
 
     /**

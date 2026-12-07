@@ -299,18 +299,20 @@ class Sector {
     /**
      * Mark the beacons the rebel fleet takes in the last stand's next turn.
      *
-     * Vanilla marks one beacon a turn at first and two once the fleet holds
-     * six or more, picked at random from those it doesn't hold yet, except
-     * the federation base. The player's own beacon can be picked.
+     * As in vanilla (StarMap's fleet turn, 005f4ed0 in 1.6.14): one beacon
+     * is picked at random from those the fleet doesn't hold, except the
+     * federation base; the player's own beacon can be picked. A second pick
+     * from the same list is made once the flagship is two or more beacons
+     * along its path, or is going back along it ([twoTargets]). Both picks
+     * can land on the same beacon, so then only one is marked.
      */
-    fun markLastStandTargets(rand: Random) {
-        val held = beacons.count { it.isOvertaken }
-        val count = if (held < LAST_STAND_TWO_TARGETS_AT) 1 else 2
-        val candidates = beacons.filter { !it.isOvertaken && !it.isUnderAttack && !it.isBase }.toMutableList()
-        repeat(count) {
-            if (candidates.isEmpty()) return
-            candidates.removeAt(rand.nextInt(candidates.size)).isUnderAttack = true
-        }
+    fun markLastStandTargets(rand: Random, twoTargets: Boolean) {
+        val candidates = beacons.filter { !it.isOvertaken && !it.isUnderAttack && !it.isBase }
+        if (candidates.isEmpty())
+            return
+        candidates[rand.nextInt(candidates.size)].isUnderAttack = true
+        if (twoTargets && candidates.size > 1)
+            candidates[rand.nextInt(candidates.size)].isUnderAttack = true
     }
 
     /**
@@ -324,7 +326,7 @@ class Sector {
             if (candidates.isEmpty()) return@repeat
             candidates.removeAt(rand.nextInt(candidates.size)).isOvertaken = true
         }
-        markLastStandTargets(rand)
+        markLastStandTargets(rand, false)
     }
 
     fun getFleetAdvanceFor(beacon: Beacon): Int {
@@ -624,7 +626,6 @@ class Sector {
         const val CONNECTION_DISTANCE = 165
 
         const val LAST_STAND_START_HELD = 2
-        const val LAST_STAND_TWO_TARGETS_AT = 6
 
         const val DANGER_ZONE_RADIUS = 767
         const val DANGER_ZONE_RADIUS_SQUARED = DANGER_ZONE_RADIUS * DANGER_ZONE_RADIUS
