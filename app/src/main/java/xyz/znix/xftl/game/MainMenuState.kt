@@ -110,6 +110,11 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
             it.updateMusic(delta)
         }
 
+        // The mods were turned off because the game couldn't start with
+        // them: open the panel to say so.
+        if (modsPanel == null && ModManager.startupError != null)
+            openModsPanel()
+
         modsPanel?.update()
     }
 
@@ -178,6 +183,12 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
     private fun getFont(name: String): SILFontLoader =
         SILFontLoader(resourceContext, datafile, datafile["fonts/$name.font"])
 
+    private fun openModsPanel() {
+        modsPanel = ModsPanel(panelFonts.title, panelFonts.text, panelFonts.button) {
+            modsPanel = null
+        }
+    }
+
     private fun buttonFont(): SILFontLoader = getFont("HL2").apply { scale = 2f }
 
     private fun showConfirmNewGame() {
@@ -245,9 +256,7 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
         }
 
         if (isOverModsButton(x, y)) {
-            modsPanel = ModsPanel(panelFonts.title, panelFonts.text, panelFonts.button) {
-                modsPanel = null
-            }
+            openModsPanel()
             return
         }
 
