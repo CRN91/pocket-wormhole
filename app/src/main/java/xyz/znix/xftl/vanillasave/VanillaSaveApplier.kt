@@ -11,6 +11,9 @@ import xyz.znix.xftl.sector.Sector
  * fleet presence) is restored onto them.
  */
 object VanillaSaveApplier {
+    /** fleet_presence of a beacon the rebel fleet holds. */
+    private const val FLEET_PRESENCE_REBEL = 1
+
     /**
      * The sector's beacons in the save's order: every sector is laid out like
      * vanilla from the save's layout seed, so it's vanilla's own order.
@@ -29,8 +32,12 @@ object VanillaSaveApplier {
             beacon.visited = vb.visitCount > 0
             beacon.vanillaSeen = vb.seen
             // Set both ways: a new last stand starts with fleet beacons of its own.
-            beacon.isOvertaken = vb.fleetPresence > 0
-            beacon.isUnderAttack = vb.underAttack && vb.fleetPresence == 0
+            // Only 1 is the rebel fleet; 2 and 3 are the federation/battle
+            // backgrounds of the beacon's event (its <fleet> tag), which
+            // vanilla's loader doesn't turn into fleet beacons either.
+            beacon.isOvertaken = vb.fleetPresence == FLEET_PRESENCE_REBEL
+            beacon.isUnderAttack = vb.underAttack && vb.fleetPresence != FLEET_PRESENCE_REBEL
+            beacon.vanillaFleetBackground = if (vb.fleetPresence == FLEET_PRESENCE_REBEL) 0 else vb.fleetPresence
 
             // Enemy-holding beacons store the event that spawns the ship.
             // Jumping to such a beacon re-runs the event, like vanilla

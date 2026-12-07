@@ -196,6 +196,13 @@ class Beacon(
      */
     var vanillaShipEvent: String? = null
 
+    /**
+     * The fleet background (0 none, 2 federation, 3 both) an imported
+     * vanilla save had at this beacon, from the event vanilla picked for it,
+     * kept for exporting the run again. Null if not imported.
+     */
+    var vanillaFleetBackground: Int? = null
+
     var isOvertaken: Boolean = false
         set(value) {
             field = value
@@ -289,6 +296,7 @@ class Beacon(
         SaveUtil.addTagBoolIfTrue(elem, "inNebula", inNebula)
         SaveUtil.addTagBoolIfTrue(elem, "vanillaSeen", vanillaSeen)
         vanillaShipEvent?.let { SaveUtil.addTag(elem, "vanillaShipEvent", it) }
+        vanillaFleetBackground?.let { SaveUtil.addTag(elem, "vanillaFleetBackground", it.toString()) }
         vanillaRolls?.let { SaveUtil.addTag(elem, "vanillaRolls", it.encode()) }
         vanillaEnvironment?.let { SaveUtil.addTag(elem, "vanillaEnvironment", it.name) }
         SaveUtil.addTagBoolIfTrue(elem, "overtaken", isOvertaken)
@@ -362,6 +370,7 @@ class Beacon(
             beacon.inNebula = SaveUtil.getOptionalTagBool(elem, "inNebula") ?: false
             beacon.vanillaSeen = SaveUtil.getOptionalTagBool(elem, "vanillaSeen") ?: false
             beacon.vanillaShipEvent = SaveUtil.getOptionalTag(elem, "vanillaShipEvent")
+            beacon.vanillaFleetBackground = SaveUtil.getOptionalTag(elem, "vanillaFleetBackground")?.toIntOrNull()
             beacon.vanillaRolls = SaveUtil.getOptionalTag(elem, "vanillaRolls")?.let { VanillaEventWalker.Rolled.parse(it) }
             beacon.vanillaEnvironment = SaveUtil.getOptionalTag(elem, "vanillaEnvironment")?.let(EnvironmentType::valueOf)
             beacon.isOvertaken = SaveUtil.getOptionalTagBool(elem, "overtaken") ?: false

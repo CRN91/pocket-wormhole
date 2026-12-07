@@ -13,6 +13,7 @@ import xyz.znix.xftl.game.StoreData
 import xyz.znix.xftl.layout.Room
 import xyz.znix.xftl.sector.Beacon
 import xyz.znix.xftl.sector.Event
+import xyz.znix.xftl.sector.FleetBackground
 import xyz.znix.xftl.layout.Door
 import xyz.znix.xftl.math.Direction
 import xyz.znix.xftl.math.ConstPoint
@@ -871,7 +872,20 @@ object VanillaSaveWriter {
             w.int(ship.generationSeed ?: 0)
         }
 
-        w.int(if (beacon.isOvertaken) 1 else 0) // fleet_presence
+        // fleet_presence: the rebel fleet, else the event's fleet background
+        // (as an imported save had it, since vanilla's event list picks
+        // decide it)
+        w.int(
+            when {
+                beacon.isOvertaken -> 1
+                else -> beacon.vanillaFleetBackground ?: when (beacon.event.fleetBackground) {
+                    FleetBackground.REBEL -> 1
+                    FleetBackground.FEDERATION -> 2
+                    FleetBackground.BOTH -> 3
+                    null -> 0
+                }
+            }
+        )
         w.bool(beacon.isUnderAttack) // under_attack
 
         w.bool(beacon.hasStore)

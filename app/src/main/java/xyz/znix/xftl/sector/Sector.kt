@@ -323,16 +323,15 @@ class Sector {
     }
 
     /**
-     * Set up the fleet when the last stand is generated: vanilla starts it
-     * holding two beacons, and marks the first one to take.
+     * Set up the fleet when the last stand is generated. As in vanilla
+     * (StarMap::GenerateMap, 005f8ca0 in FTL 1.6.14), the fleet starts out
+     * holding only the beacon the flagship starts at (TurnIntoFleetLocation
+     * on its path's first beacon), and marks the first beacon to take.
      */
     fun setUpLastStandFleet(rand: Random) {
-        val flagship = bosses.firstOrNull()?.beacon
-        val candidates = beacons.filter { !it.isBase && it != startBeacon && it != flagship }.toMutableList()
-        repeat(LAST_STAND_START_HELD) {
-            if (candidates.isEmpty()) return@repeat
-            candidates.removeAt(rand.nextInt(candidates.size)).isOvertaken = true
-        }
+        val flagship = bosses.firstOrNull()
+        val start = (flagship as? FlagshipBoss)?.pathStart ?: flagship?.beacon
+        start?.isOvertaken = true
         markLastStandTargets(rand, false)
     }
 
@@ -632,7 +631,6 @@ class Sector {
         const val PADDING = 10
         const val CONNECTION_DISTANCE = 165
 
-        const val LAST_STAND_START_HELD = 2
 
         const val DANGER_ZONE_RADIUS = 767
         const val DANGER_ZONE_RADIUS_SQUARED = DANGER_ZONE_RADIUS * DANGER_ZONE_RADIUS
