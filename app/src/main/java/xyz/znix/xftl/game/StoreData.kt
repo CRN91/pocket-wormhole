@@ -1,5 +1,6 @@
 package xyz.znix.xftl.game
 
+import xyz.znix.xftl.atoi
 import org.jdom2.Element
 import xyz.znix.xftl.Blueprint
 import xyz.znix.xftl.augments.AugmentBlueprint
@@ -209,7 +210,7 @@ class StoreData {
         }
 
         for (resource in Resource.entries) {
-            val value = elem.getAttributeValue(resource.name)?.toInt() ?: continue
+            val value = elem.getAttributeValue(resource.name)?.atoi() ?: continue
             availableResources[resource] = value
         }
 
