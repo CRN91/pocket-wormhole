@@ -409,7 +409,9 @@ class Event(
                 Difficulty.HARD -> -1
             }
             val sector = (game.currentBeacon.sector.sectorNumber + difficultyShift).coerceAtLeast(0)
-            val rewards = LootDropGenerator.generateRewards(game, rand, autoRewards.second, autoRewards.first, sector)
+            val rewards = LootDropGenerator.generateRewards(
+                game, rand, autoRewards.second, autoRewards.first, sector, blueprintRewards.isNotEmpty()
+            )
             resourcesGained += rewards
         }
 
