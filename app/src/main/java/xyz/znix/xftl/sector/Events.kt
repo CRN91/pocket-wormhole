@@ -394,7 +394,9 @@ class Event(
         // eg destroying a ship usually gives STANDARD/MEDIUM rewards.
         if (autoRewards != null) {
             val sector = game.currentBeacon.sector.sectorNumber + 1
-            val rewards = LootDropGenerator.generateRewards(game, rand, autoRewards.second, autoRewards.first, sector)
+            val rewards = LootDropGenerator.generateRewards(
+                game, rand, autoRewards.second, autoRewards.first, sector, blueprintRewards.isNotEmpty()
+            )
             resourcesGained += rewards
         }
 
