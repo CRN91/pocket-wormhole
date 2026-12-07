@@ -47,6 +47,9 @@ class ModsPanel(
 
     init {
         reload()
+        // Shown once, the first time the panel opens after the failed start.
+        ModManager.startupError?.let { setStatus(it, true) }
+        ModManager.startupError = null
     }
 
     private fun reload() {

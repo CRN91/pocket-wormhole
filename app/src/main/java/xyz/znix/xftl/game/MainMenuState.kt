@@ -84,6 +84,11 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
             it.updateMusic(delta)
         }
 
+        // The mods were turned off because the game couldn't start with
+        // them: open the panel to say so.
+        if (modsPanel == null && ModManager.startupError != null)
+            openModsPanel()
+
         modsPanel?.update()
     }
 
@@ -130,6 +135,12 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
     private fun getFont(name: String): SILFontLoader =
         SILFontLoader(resourceContext, datafile, datafile["fonts/$name.font"])
 
+    private fun openModsPanel() {
+        modsPanel = ModsPanel(getFont("JustinFont12Bold"), getFont("JustinFont10"), buttonFont()) {
+            modsPanel = null
+        }
+    }
+
     private fun buttonFont(): SILFontLoader = getFont("HL2").apply { scale = 2f }
 
     override fun mouseClicked(button: Int, x: Int, y: Int, clickCount: Int) {
@@ -143,9 +154,7 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
         }
 
         if (isOverModsButton(x, y)) {
-            modsPanel = ModsPanel(getFont("JustinFont12Bold"), getFont("JustinFont10"), buttonFont()) {
-                modsPanel = null
-            }
+            openModsPanel()
             return
         }
 
