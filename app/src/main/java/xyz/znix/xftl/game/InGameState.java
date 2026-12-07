@@ -105,6 +105,10 @@ public class InGameState extends MainGame.GameState {
 
     // The Anti-Ship Battery hazard for the current beacon (issue #77).
     private final ASBController asb = new ASBController(this);
+
+    public ASBController getAsb() {
+        return asb;
+    }
     private HostileShipUI hostileShipUI;
 
     private boolean enemyIsHostile;
@@ -500,6 +504,19 @@ public class InGameState extends MainGame.GameState {
             VanillaDrones.restoreFlights(enemy, data.getNearbyShip(), ships);
         }
         VanillaProjectiles.restore(data, player, data.getNearbyShip() != null ? enemy : null);
+        // The hazards' own timers: the asteroid field's phase and the
+        // battery's volley cycle carry on rather than starting over.
+        if (data.getAsteroidField() != null
+                && currentBeacon.getEnvironment(this) instanceof xyz.znix.xftl.environment.AsteroidEnvironment) {
+            ((xyz.znix.xftl.environment.AsteroidEnvironment) currentBeacon.getEnvironment(this))
+                    .applyVanillaState(data.getAsteroidField());
+        }
+        if (data.getPds()) {
+            // Vanilla saves the battery itself (0 the player, 1 the enemy, 2 both).
+            int ships = data.getPdsShips();
+            asb.arm(ships == 1 ? ASBTarget.ENEMY : ships == 2 ? ASBTarget.ALL : ASBTarget.PLAYER, false);
+            asb.applyVanillaTimers(data.getHazardTimers()[1], data.getHazardTimers()[2]);
+        }
 
         // The event window vanilla was showing, as it was: nothing chosen
         // before it is applied again.
