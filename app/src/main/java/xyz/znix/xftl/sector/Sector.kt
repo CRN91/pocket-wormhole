@@ -3,6 +3,7 @@ package xyz.znix.xftl.sector
 import org.jdom2.Element
 import xyz.znix.xftl.game.BossManager
 import xyz.znix.xftl.game.Difficulty
+import xyz.znix.xftl.game.FlagshipBoss
 import xyz.znix.xftl.game.InGameState
 import xyz.znix.xftl.math.ConstPoint
 import xyz.znix.xftl.math.IPoint
@@ -307,7 +308,13 @@ class Sector {
      * can land on the same beacon, so then only one is marked.
      */
     fun markLastStandTargets(rand: Random, twoTargets: Boolean) {
-        val candidates = beacons.filter { !it.isOvertaken && !it.isUnderAttack && !it.isBase }
+        // Vanilla's map generation turns the flagship's first beacon into a
+        // fleet beacon (StarMap::GenerateMap, 005f8ca0 in FTL 1.6.14), so the
+        // fleet never picks it as a target.
+        val flagshipStarts = bosses.mapNotNull { (it as? FlagshipBoss)?.pathStart }
+        val candidates = beacons.filter {
+            !it.isOvertaken && !it.isUnderAttack && !it.isBase && it !in flagshipStarts
+        }
         if (candidates.isEmpty())
             return
         candidates[rand.nextInt(candidates.size)].isUnderAttack = true
