@@ -2390,14 +2390,39 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
         // slot's second row, so they poke above the slots' top border into
         // the gap under the frame's top edge - which is only ~7px tall and
         // can't fit them (their top rows land on the frame's top edge
-        // band). Stretch the frame art upwards, anchored at the bottom:
+        // band). Make the frame taller upwards, anchored at the bottom:
         // the bottom edge, label and slots keep their vanilla positions
         // and only the top border moves up, making that gap roomy.
+        //
+        // The art is drawn in three pieces rather than stretched as a whole,
+        // which would shift the label tab and blur everything: the part above
+        // splitRow (glow + top edge) moves up by extraTop, one plain gap row is
+        // stretched to fill the new space, and the rest is drawn 1:1.
         val extraTop = 8
-        frameImg.draw(x.f, (weaponBoxY - extraTop).f, frameImg.width.f, (frameImg.height + extraTop).f)
+        val splitRow = 12f // a row inside the empty gap under the top edge
+        val w = frameImg.width.f
+        val h = frameImg.height.f
+        val top = weaponBoxY.f
+
+        frameImg.draw(
+            x.f, top - extraTop, x + w, top - extraTop + splitRow,
+            0f, 0f, w, splitRow
+        )
+        frameImg.draw(
+            x.f, top - extraTop + splitRow, x + w, top + splitRow,
+            0f, splitRow, w, splitRow + 1f
+        )
+        frameImg.draw(
+            x.f, top + splitRow, x + w, top + h,
+            0f, splitRow, w, h
+        )
 
         val textX = x + 18
         val textY = weaponBoxY + 61
+
+        // The plate sits slightly up and left of the text, to match the box art.
+        val plateX = textX - 1
+        val plateY = textY - 2
 
         // Draw the 'weapons' or 'drones' label
         val name = game.translator[label]
@@ -2406,12 +2431,12 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
 
         // Stretch part of the label to cover the width of the text
         img.draw(
-            textX.f, textY.f, textX + textWidth - 13f, textY + img.height.f,
+            plateX.f, plateY.f, plateX + textWidth - 13f, plateY + img.height.f,
             0f, 0f, 3f, img.height.f
         )
 
         // Draw the 'ramp' at the end of the label.
-        img.draw((textX + textWidth - 13).f, textY.f)
+        img.draw((plateX + textWidth - 13).f, plateY.f)
 
         font.drawString(textX + 1f, textY + 15f, name, UI_TEXT_COLOUR_1)
     }
@@ -3021,10 +3046,10 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
             // Same stretched label plate + font as the 'WEAPONS' label.
             val img = game.getImg("img/box_weapons_bottom_label.png")
             img.draw(
-                pos.x.f, pos.y.f, pos.x + textWidth - 13f, pos.y + img.height.f,
+                pos.x - 1f, pos.y - 2f, pos.x - 1 + textWidth - 13f, pos.y - 2 + img.height.f,
                 0f, 0f, 3f, img.height.f
             )
-            img.draw(pos.x + textWidth - 13f, pos.y.f)
+            img.draw(pos.x - 1 + textWidth - 13f, pos.y - 2f)
             font.drawString(pos.x + 1f, pos.y + 15f, "AUTOFIRE", textColour)
 
             if (hovered)
