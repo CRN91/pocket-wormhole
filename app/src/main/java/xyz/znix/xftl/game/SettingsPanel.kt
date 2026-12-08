@@ -29,6 +29,18 @@ class SettingsPanel(
     private var status: String? = null
     private val lineHeight = (textFont.lineSpacing * textFont.scale).roundToInt() + 2
 
+    // Maps language code to name
+    private val LANGUAGES = listOf(
+        LanguageMap("en", "English"),
+        LanguageMap("de", "Deutsch"),
+        LanguageMap("es", "Español"),
+        LanguageMap("fr", "Français"),
+        LanguageMap("it", "Italiano"),
+        LanguageMap("pl", "Polski"),
+        LanguageMap("pt", "Português"),
+        LanguageMap("ru", "Русский"),
+    )
+
     fun draw(g: Graphics, mouseX: Int, mouseY: Int) {
         hits.clear()
         g.colour = Colour(0, 0, 0, 160)
