@@ -212,7 +212,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
             game.clickEvent != null && game.clickEvent === selectWeaponClickEvent
 
         if (powerPopup != null && (pauseWindow != null || currentWindow != null ||
-            (game.clickEvent != null && !weaponArmedClickEvent) || beamTargeting != null)
+                    (game.clickEvent != null && !weaponArmedClickEvent) || beamTargeting != null)
         ) {
             powerPopup = null
         }
@@ -3063,7 +3063,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
 
         // The weapons box art: 31px of end-cap plus 97px per weapon slot.
         // A 26px right margin keeps the plate's ramp inside the box art.
-        val barX = weaponBoxX + slots * 97 + 31 - font.getWidth("AUTOFIRE") - 26
+        val barX = weaponBoxX + slots * 97 + 31 - font.getWidth(game.translator["xftl_autofire"]) - 26
         val barY = weaponBoxY + 61
 
         if (!PlatformSpecific.INSTANCE.isTouchUi)
@@ -3073,14 +3073,13 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
         return ConstPoint(screenX, screenY)
     }
 
-    private inner class AutofireButton(pos: ConstPoint) : Button(game, pos, ConstPoint(font.getWidth("AUTOFIRE") + 13, 30)) {
+    private inner class AutofireButton(pos: ConstPoint) : Button(game, pos, ConstPoint(font.getWidth(game.translator["xftl_autofire"]) + 13, 30)) {
         /** Text is drawn exactly like the box labels, so measure with the same font. */
-        private val textWidth = font.getWidth("AUTOFIRE")
+        private val textWidth = font.getWidth(game.translator["xftl_autofire"])
 
         private val tooltip = object : StandardTooltip(game) {
             override fun getText(): String {
-                return "Select, then tap weapons to toggle their autofire.\nTap AUTOFIRE again when done." +
-                        "\n\nCtrl + weapon also toggles it."
+                return game.translator["xftl_autofire_tooltip"]
             }
         }
 
