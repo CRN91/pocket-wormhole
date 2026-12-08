@@ -3013,14 +3013,13 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
         return ConstPoint(screenX, screenY)
     }
 
-    private inner class AutofireButton(pos: ConstPoint) : Button(game, pos, ConstPoint(font.getWidth("AUTOFIRE") + 13, 30)) {
+    private inner class AutofireButton(pos: ConstPoint) : Button(game, pos, ConstPoint(font.getWidth(game.translator["xftl_autofire"]) + 13, 30)) {
         /** Text is drawn exactly like the box labels, so measure with the same font. */
-        private val textWidth = font.getWidth("AUTOFIRE")
+        private val textWidth = font.getWidth(game.translator["xftl_autofire"])
 
         private val tooltip = object : StandardTooltip(game) {
             override fun getText(): String {
-                return "Select, then tap weapons to toggle their autofire.\nTap AUTOFIRE again when done." +
-                        "\n\nCtrl + weapon also toggles it."
+                return game.translator["xftl_autofire_tooltip"]
             }
         }
 
@@ -3036,7 +3035,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
                 0f, 0f, 3f, img.height.f
             )
             img.draw(pos.x + textWidth - 13f, pos.y.f)
-            font.drawString(pos.x + 1f, pos.y + 15f, "AUTOFIRE", textColour)
+            font.drawString(pos.x + 1f, pos.y + 15f, game.translator["xftl_autofire"], textColour)
 
             if (hovered)
                 g.tooltip = tooltip

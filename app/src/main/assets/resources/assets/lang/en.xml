@@ -21,7 +21,11 @@
         \1
     </text>
     <text name="xftl_select_datafile_not_found">No auto-detected FTL installations</text>
+
+    <!-- Ship -->
     <text name="xftl_systems">SYSTEMS</text>
+    <text name="xftl_autofire">AUTOFIRE</text>
+    <text name="xftl_autofire_tooltip">Select, then tap weapons to toggle their autofire.\nTap AUTOFIRE again when done.\n\nCtrl + weapon also toggles it.</text>
 
     <!-- Pause menu -->
     <text name="xftl_dialog_ok">OK</text>
