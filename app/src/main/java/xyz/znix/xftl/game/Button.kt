@@ -331,7 +331,7 @@ object Buttons {
                 val statusText = if (ship.isFtlReady) game.translator["ftl_ready"] else game.translator["ftl_charging"]
                 val statusTextColor =
                     Colour.lerp(Constants.SECTOR_CUTOUT_TEXT, Constants.JUMP_READY, fadingCycle(1.5f, 0f, 1f))
-                deferCentred(51f, statusText, statusTextColor, "HL2", 1f)
+                deferCentred(55f, statusText, statusTextColor, "HL1", 2f)
             }
             fadeTime += game.renderingDeltaTime
 
