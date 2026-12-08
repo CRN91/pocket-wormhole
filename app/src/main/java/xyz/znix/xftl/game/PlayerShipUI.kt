@@ -3003,7 +3003,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
 
         // The weapons box art: 31px of end-cap plus 97px per weapon slot.
         // A 26px right margin keeps the plate's ramp inside the box art.
-        val barX = weaponBoxX + slots * 97 + 31 - font.getWidth("AUTOFIRE") - 26
+        val barX = weaponBoxX + slots * 97 + 31 - font.getWidth(game.translator["xftl_autofire"]) - 26
         val barY = weaponBoxY + 61
 
         if (!PlatformSpecific.INSTANCE.isTouchUi)
