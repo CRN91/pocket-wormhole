@@ -62,6 +62,20 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
     private var selectWeaponClickEvent: RoomClickListener? = null
     private var targetingSelectedWeapon: Int? = null
 
+    private val deferredText = ArrayList<DeferredText>()
+    private val deferredFonts = HashMap<String, SILFontLoader>()
+    private fun deferredFont(name: String, scale: Int) =
+        deferredFonts.getOrPut("$name@$scale") { game.getFont(name, scale.f) }
+
+    /** WEAPONS / DRONES labels: bar space to whole screen pixels. */
+    private fun queueBarLabel(x: Float, y: Float, text: String, colour: Colour) {
+        val (sx, sy) = barToScreen(x.roundToInt(), y.roundToInt())
+        deferredText += DeferredText(
+            sx.f, sy.f, 0f, text, colour, "HL2",
+            (2f * systemsBarScale + 0.01f).toInt().coerceAtLeast(2)
+        )
+    }
+
     /**
      * Touch disarm-on-empty-tap: true when the most recent [mouseClick]
      * press was consumed by a UI element (windows, weapon/drone/system
@@ -546,7 +560,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
 
         var nextPos = ConstPoint(startX, 29)
 
-        val jump = Buttons.JumpButton(nextPos, ship, game) {
+        val jump = Buttons.JumpButton(nextPos, ship, game, deferredText) {
             openJumpMap()
         }.apply { renderScale = buttonScale }
         nextPos += ConstPoint(step(74, 27), 0)
@@ -1263,6 +1277,23 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
             button.draw(g)
             g.popTransform()
         }
+
+        for (t in deferredText) {
+            var scale = t.fontScale
+            var f = deferredFont(t.fontName, scale)
+            if (t.width > 0f) {
+                // Too wide for its box: drop a whole font size at a time, never a fraction.
+                while (scale > 1 && f.getWidth(t.text) > t.width - 6f) {
+                    scale--
+                    f = deferredFont(t.fontName, scale)
+                }
+                val x = t.x + (t.width - f.getWidth(t.text)) / 2f
+                f.drawString(x.roundToInt().f, t.y, t.text, t.colour)
+            } else {
+                f.drawString(t.x, t.y, t.text, t.colour)
+            }
+        }
+        deferredText.clear()
 
         // Draw the floating numbers that show a change in a resource
         for (anim in resourceDeltaAnimations) {
@@ -2438,7 +2469,7 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
         // Draw the 'ramp' at the end of the label.
         img.draw((plateX + textWidth - 13).f, plateY.f)
 
-        font.drawString(textX + 1f, textY + 15f, name, UI_TEXT_COLOUR_1)
+        queueBarLabel(textX + 1f, textY + 15f, name, UI_TEXT_COLOUR_1)
     }
 
     fun updateUI(x: Int, y: Int, playerShipPosition: IPoint) {
@@ -3050,7 +3081,11 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
                 0f, 0f, 3f, img.height.f
             )
             img.draw(pos.x - 1 + textWidth - 13f, pos.y - 2f)
-            font.drawString(pos.x + 1f, pos.y + 15f, "AUTOFIRE", textColour)
+            val s = renderScale
+            deferredText += DeferredText(
+                (pos.x + s).roundToInt().f, (pos.y + 15f * s).roundToInt().f, 0f,
+                "AUTOFIRE", textColour, "HL2", (2f * s + 0.01f).toInt().coerceAtLeast(2)
+            )
 
             if (hovered)
                 g.tooltip = tooltip
@@ -3447,3 +3482,13 @@ internal fun canOpenJumpMap(ship: Ship, game: InGameState): Boolean {
 
     return !game.isJumpAnimationPlaying()
 }
+
+/**
+ * Text drawn after the scaled UI sections, at whole screen pixels in a
+ * whole-number font size so it stays crisp. A [width] above 0 centres the text in it.
+ */
+class DeferredText(
+    val x: Float, val y: Float, val width: Float,
+    val text: String, val colour: Colour,
+    val fontName: String, val fontScale: Int
+)
