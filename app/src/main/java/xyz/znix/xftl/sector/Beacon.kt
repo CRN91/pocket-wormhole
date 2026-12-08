@@ -220,6 +220,23 @@ class Beacon(
      */
     var isUnderAttack: Boolean = false
 
+    /**
+     * The fleet shown behind the ships here. Vanilla turns an overtaken
+     * beacon's event into a FLEET_EASY* (or, waiting there without fuel,
+     * NO_FUEL_FLEET*) one, all of which have a rebel fleet background.
+     * An imported beacon keeps the background its vanilla save gave it.
+     */
+    val fleetBackground: FleetBackground?
+        get() = when {
+            isOvertaken -> FleetBackground.REBEL
+            vanillaFleetBackground != null -> when (vanillaFleetBackground) {
+                2 -> FleetBackground.FEDERATION
+                3 -> FleetBackground.BOTH
+                else -> null
+            }
+            else -> event.fleetBackground
+        }
+
     private var actualEnvironment: AbstractEnvironment? = null
 
     init {
