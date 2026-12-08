@@ -19,7 +19,7 @@ class SettingsPanel(
     private val close: () -> Unit
 ) {
     private enum class Tab(val label: String) {
-        SOUND("SOUND"), GAMEPLAY("GAMEPLAY"), SAVES("SAVES"), APP("APP")
+        SOUND("SOUND"), GAMEPLAY("GAMEPLAY"), LANG("LANGUAGE"), SAVES("SAVES"), APP("APP")
     }
     private class Hit(val x: Int, val y: Int, val w: Int, val h: Int, val action: (Int) -> Unit)
     private val hits = ArrayList<Hit>()
@@ -55,7 +55,7 @@ class SettingsPanel(
         }
         titleFont.drawString(X + 24f, Y + 35f, "OPTIONS", Constants.SECTOR_CUTOUT_TEXT)
         for ((i, item) in Tab.values().withIndex()) {
-            button(g, mouseX, mouseY, X + 24 + i * 190, Y + 55, 182, 38, item.label, tab == item) {
+            button(g, mouseX, mouseY, X + 24 + i * 150, Y + 55, 150, 38, item.label, tab == item) {
                 tab = item
                 status = null
             }
@@ -98,6 +98,19 @@ class SettingsPanel(
                 }
                 button(g, mouseX, mouseY, X + 24, y + 125, 200, 34, "ABOUT SPEED") {
                     showDetails("Game speed", SPEED_DESCRIPTION)
+                }
+            }
+            Tab.LANG -> {
+                for ((i, lang) in LANGUAGES.withIndex()) {
+                    val col = i % 2
+                    val row = i / 2
+                    button(g, mouseX, mouseY,
+                        X + 24 + col * 380, CONTENT_Y - 24 + row * 46, 360, 38,
+                        lang.label, selected = profile.language == lang.code) {
+                        profile.language = lang.code
+                        profile.markDirty()
+                        status = "Restart for changes to apply"
+                    }
                 }
             }
             Tab.SAVES -> {
