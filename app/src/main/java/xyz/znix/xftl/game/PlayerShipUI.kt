@@ -2426,23 +2426,27 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
         // and only the top border moves up, making that gap roomy.
         //
         // The art is drawn in three pieces rather than stretched as a whole,
-        // which would shift the label tab and blur everything: the part above
-        // splitRow (glow + top edge) moves up by extraTop, one plain gap row is
-        // stretched to fill the new space, and the rest is drawn 1:1.
-        val extraTop = 8
-        val splitRow = 12f // a row inside the empty gap under the top edge
+        // which would shift the label tab and blur everything: the glow and
+        // the 3px top bar (the rows above splitRow) move up by extraTop, one
+        // plain row under the bar is stretched to fill the new space, and the
+        // rest is drawn 1:1 in its vanilla place.
+        val extraTop = 6
+        val splitRow = 15f // WEAPON_BOX_GLOW (12) + the 3px top bar
         val w = frameImg.width.f
         val h = frameImg.height.f
         val top = weaponBoxY.f
 
+        // Glow and top bar, moved up.
         frameImg.draw(
             x.f, top - extraTop, x + w, top - extraTop + splitRow,
             0f, 0f, w, splitRow
         )
+        // The first plain row under the bar, stretched over the extra space.
         frameImg.draw(
             x.f, top - extraTop + splitRow, x + w, top + splitRow,
             0f, splitRow, w, splitRow + 1f
         )
+        // Everything else at its normal size and vanilla position.
         frameImg.draw(
             x.f, top + splitRow, x + w, top + h,
             0f, splitRow, w, h
