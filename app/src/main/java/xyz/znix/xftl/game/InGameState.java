@@ -3814,6 +3814,7 @@ public class InGameState extends MainGame.GameState {
         public final Animations animations;
         public final SoundManager sounds;
         public final Translator translator;
+        public final String language;
         public final ShipGenerator generator;
         public final Achievement.AchievementTable achievements;
         public final ShipFamily.FamilyTable shipFamilies;
@@ -3830,17 +3831,18 @@ public class InGameState extends MainGame.GameState {
         // This is only here to avoid wasting heaps of resources in cont-save-load mode.
         private WindowRenderer windowRenderer;
 
-        public GameContent(Datafile datafile, boolean enableAdvancedEdition) {
+        public GameContent(Datafile datafile, boolean enableAdvancedEdition, String language) {
             this.datafile = datafile;
             this.enableAdvancedEdition = enableAdvancedEdition;
+            this.language = language;
 
             blueprintManager = new BlueprintManager(datafile, enableAdvancedEdition);
             animations = new Animations(datafile);
             sounds = new RealSoundManager(datafile, resourceContext);
             generator = new ShipGenerator(datafile, blueprintManager);
-            translator = new Translator(datafile, "en");
+            translator = new Translator(datafile, language);
             eventManager = new EventManager(datafile, translator, blueprintManager, enableAdvancedEdition);
-            nameManager = new CrewNameManager(datafile, "en");
+            nameManager = new CrewNameManager(datafile, language);
             achievements = new Achievement.AchievementTable(datafile);
             hotkeyManager = new HotkeyManager();
 
@@ -3877,6 +3879,7 @@ public class InGameState extends MainGame.GameState {
             this.animations = animations;
             this.sounds = sounds;
             this.translator = translator;
+            this.language = "en";
             this.generator = generator;
             this.achievements = achievements;
             this.shipFamilies = shipFamilies;
