@@ -491,6 +491,14 @@ public class InGameState extends MainGame.GameState {
         if (enemy != null && data.getNearbyShip() != null) {
             restoreVanillaBoarders(enemy, data.getNearbyShip(), player, true);
         }
+        // A flagship saved with its whole crew dead is already flown by its
+        // AI: vanilla showed "the AI took control" before the save and
+        // doesn't again on loading it, so take it over quietly here instead
+        // of checkCrewKillDefeat showing BOSS_AUTOMATED a second time.
+        if (enemy != null && enemy.getBoss() != null && !enemy.isAutomated()
+                && !enemy.hasCrewOwnedByShip(enemy) && !player.hasCrewOwnedByShip(enemy)) {
+            enemy.setAutomated(true);
+        }
         restoreVanillaDrones(player, data.getShip());
         if (enemy != null && data.getNearbyShip() != null) {
             restoreVanillaDrones(enemy, data.getNearbyShip());
