@@ -1,6 +1,6 @@
 # Pocket Wormhole+
 
-> **This is Pocket Wormhole+**, a community build of
+> **This is Pocket Wormhole+ International Edition**, a community build of
 > [Pocket Wormhole](https://github.com/adamkulik/pocket-wormhole) with fixes
 > and extras that haven't been merged upstream yet. It installs **next to**
 > the official app (package `com.pocketwormhole.android.plus`); move a run

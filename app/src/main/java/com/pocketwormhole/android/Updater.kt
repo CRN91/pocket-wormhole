@@ -352,7 +352,7 @@ class Updater(private val activity: Activity) : PlatformSpecific.Updates {
     companion object {
         private const val TAG = "XFTL"
         const val REPO = "ysosrsss/pocket-wormhole"
-        private const val RELEASE_PACKAGE = "com.pocketwormhole.android.plus"
+        private const val RELEASE_PACKAGE = "com.pocketwormhole.android.plus.ie"
         private const val PREFS = "updater"
         private const val KEY_ENABLED = "check_updates"
         private const val KEY_SKIP = "update_skip"
