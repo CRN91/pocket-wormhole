@@ -354,10 +354,19 @@ class SelectShipState(private val datafile: Datafile, private val main: MainGame
         return missingImage
     }
 
+    /** Finds an image file, preferring the img/loc-<lang>/ version if the datafile has one. */
+    private fun findImageFile(path: String): FTLFile? {
+        val lang = main.profile.language
+        if (lang != "en" && path.startsWith("img/")) {
+            datafile.getOrNull("img/loc-$lang/" + path.removePrefix("img/"))?.let { return it }
+        }
+        return datafile.getOrNull(path)
+    }
+
     fun getImgOrNull(path: String): Image? {
         images[path]?.let { return it }
 
-        val file = datafile.getOrNull(path) ?: return null
+        val file = findImageFile(path) ?: return null
         val img = datafile.readImage(resourceContext, file)
         images[path] = img
         return img

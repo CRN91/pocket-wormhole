@@ -303,9 +303,18 @@ class MainMenuState(private val main: MainGame, private val datafile: Datafile) 
     private fun makeButton(name: String, y: Int, action: (() -> Unit)? = null): MenuButton {
         // The buttons are right-aligned, like vanilla. Vanilla draws the
         // 'on' image normally, 'select2' when hovered, and 'off' greyed out.
-        val image = getImg("img/main_menus/${name}_${if (action != null) "on" else "off"}.png")
+        val langCode = main.profile.language
+
+        fun localisedImg(file: String): Image {
+            // Different languages use different images
+            val localised = "img/loc-$langCode/main_menus/$file"
+            return if (langCode != "en" && datafile.getOrNull(localised) != null) getImg(localised)
+            else getImg("img/main_menus/$file")
+        }
+
+        val image = localisedImg("${name}_${if (action != null) "on" else "off"}.png")
         val x = buttonsRightX - image.width
-        val hovered = getImg("img/main_menus/${name}_select2.png")
+        val hovered = localisedImg("${name}_select2.png")
         return MenuButton(image, hovered, x, y, action)
     }
 

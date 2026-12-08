@@ -2707,6 +2707,17 @@ public class InGameState extends MainGame.GameState {
         return ship;
     }
 
+    /** Finds an image file, preferring the img/loc-<lang>/ version if the datafile has one. */
+    private FTLFile findImageFile(String name) {
+        String lang = content.language;
+        if (!"en".equals(lang) && name.startsWith("img/")) {
+            FTLFile localised = df.getOrNull("img/loc-" + lang + "/" + name.substring(4));
+            if (localised != null)
+                return localised;
+        }
+        return df.getOrNull(name);
+    }
+
     @NotNull
     public Image getImg(String name) {
         Image img = content.images.get(name);
@@ -2718,7 +2729,7 @@ public class InGameState extends MainGame.GameState {
         if (name.equals(Constants.MISSING_FILE_PATH))
             return getMissingImage();
 
-        FTLFile file = df.getOrNull(name);
+        FTLFile file = findImageFile(name);
         if (file != null) {
             img = df.readImage(content.resourceContext, file);
         } else {
@@ -2741,7 +2752,7 @@ public class InGameState extends MainGame.GameState {
         if (img != null)
             return img;
 
-        FTLFile file = df.getOrNull(name);
+        FTLFile file = findImageFile(name);
         if (file == null)
             return null;
 
