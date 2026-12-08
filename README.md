@@ -1,6 +1,6 @@
 # Pocket Wormhole+ International Edition
 
-**Project Wormhole+, now in 7 languages!**
+**Pocket Wormhole+, now in 7 languages!**
 
 An unofficial fork of [Pocket Wormhole+](https://github.com/ysosrsss/pocket-wormhole) that adds language support, plus a few small UI tweaks.
 
