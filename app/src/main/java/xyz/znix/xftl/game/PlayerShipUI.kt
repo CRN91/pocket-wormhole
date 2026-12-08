@@ -3099,9 +3099,8 @@ class PlayerShipUI(val ship: Ship, private val game: InGameState) {
             val s = renderScale
             deferredText += DeferredText(
                 (pos.x + s).roundToInt().f, (pos.y + 15f * s).roundToInt().f, 0f,
-                "AUTOFIRE", textColour, "HL2", (2f * s + 0.01f).toInt().coerceAtLeast(2)
+                game.translator["xftl_autofire"], textColour, "HL2", (2f * s + 0.01f).toInt().coerceAtLeast(2)
             )
-
             if (hovered)
                 g.tooltip = tooltip
         }

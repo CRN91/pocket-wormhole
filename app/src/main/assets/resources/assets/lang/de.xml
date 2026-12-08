@@ -21,7 +21,11 @@
         \1
     </text>
     <text name="xftl_select_datafile_not_found">Keine automatisch erkannten FTL-Installationen</text>
+
+    <!-- Ship -->
     <text name="xftl_systems">SYSTEME</text>
+    <text name="xftl_autofire">AUT. FEUER</text>
+    <text name="xftl_autofire_tooltip">Wähle diese Option und tippe auf Waffen, um Autofeuer ein- oder auszuschalten.\nTippe erneut darauf, wenn du fertig bist.\n\nStrg + Waffe schaltet es ebenfalls um.</text>
 
     <!-- Pause menu -->
     <text name="xftl_dialog_ok">OK</text>

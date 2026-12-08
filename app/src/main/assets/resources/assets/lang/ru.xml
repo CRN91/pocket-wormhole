@@ -21,7 +21,11 @@
         \1
     </text>
     <text name="xftl_select_datafile_not_found">Автоматически найденные установки FTL отсутствуют</text>
+
+    <!-- Ship -->
     <text name="xftl_systems">СИСТЕМЫ</text>
+    <text name="xftl_autofire">АВТОСТРЕЛЬБА</text>
+    <text name="xftl_autofire_tooltip">Выберите режим, затем нажимайте на оружие, чтобы включать или выключать автострельбу.\nНажмите ещё раз, чтобы закончить.\n\nCtrl + оружие также переключает режим.</text>
 
     <!-- Pause menu -->
     <text name="xftl_dialog_ok">ОК</text>

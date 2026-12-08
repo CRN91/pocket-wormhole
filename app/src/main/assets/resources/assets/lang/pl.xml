@@ -21,7 +21,11 @@
         \1
     </text>
     <text name="xftl_select_datafile_not_found">Nie wykryto automatycznie żadnej instalacji FTL</text>
+
+    <!-- Ship -->
     <text name="xftl_systems">SYSTEMY</text>
+    <text name="xftl_autofire">AUTO. OGIEŃ</text>
+    <text name="xftl_autofire_tooltip">Wybierz, a następnie dotykaj broni, aby włączać lub wyłączać automatyczny ostrzał.\nDotknij ponownie, aby zakończyć.\n\nCtrl + broń również przełącza tę opcję.</text>
 
     <!-- Pause menu -->
     <text name="xftl_dialog_ok">OK</text>

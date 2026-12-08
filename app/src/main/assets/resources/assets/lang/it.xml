@@ -21,7 +21,11 @@
         \1
     </text>
     <text name="xftl_select_datafile_not_found">Nessuna installazione di FTL rilevata automaticamente</text>
+
+    <!-- Ship -->
     <text name="xftl_systems">SISTEMI</text>
+    <text name="xftl_autofire">FUOCO AUTO</text>
+    <text name="xftl_autofire_tooltip">Seleziona, poi tocca le armi per attivare o disattivare il fuoco automatico.\nTocca di nuovo per terminare.\n\nCtrl + arma attiva o disattiva la modalità.</text>
 
     <!-- Pause menu -->
     <text name="xftl_dialog_ok">OK</text>
