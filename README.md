@@ -1,4 +1,4 @@
-# Project Wormhole+ International Edition
+# Pocket Wormhole+ International Edition
 
 **Project Wormhole+, now in 7 languages!**
 
